@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Text Style Controls</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  #output {
+    padding: 15px;
+    border: 1px solid #888;
+    width: 300px;
+    min-height: 80px;
+    margin-top: 15px;
+  }
+  button, select {
+    margin: 5px;
+    padding: 6px;
+  }
+</style>
+</head>
+<body><h3>Text Styling Controls</h3>
+<p id="output">This is sample text.</p><button onclick="changeColor('red')">RED</button> <button onclick="changeColor('green')">GREEN</button> <button onclick="changeColor('blue')">BLUE</button> <br>
+
+<select onchange="changeFont(this.value)">
+  <option value="Arial">Arial</option>
+  <option value="Times New Roman">Times New Roman</option>
+  <option value="Courier New">Courier New</option>
+  <option value="Georgia">Georgia</option>
+</select>
+<br><button onclick="changeSize(2)">A+</button> <button onclick="changeSize(-2)">A-</button> <br>
+
+<button onmouseover="makeBold(true)" onmouseout="makeBold(false)">Bold</button> <button onmouseover="makeItalic(true)" onmouseout="makeItalic(false)">Italic</button> <button onmouseover="makeUnderline(true)" onmouseout="makeUnderline(false)">Underline</button>
+
+<script>
+  const text = document.getElementById('output');
+  let currentSize = 16;
+
+  function changeColor(color) {
+    text.style.color = color;
+  }
+
+  function changeFont(font) {
+    text.style.fontFamily = font;
+  }
+
+  function changeSize(amount) {
+    currentSize += amount;
+    text.style.fontSize = currentSize + 'px';
+  }
+
+  function makeBold(flag) {
+    text.style.fontWeight = flag ? 'bold' : 'normal';
+  }
+
+  function makeItalic(flag) {
+    text.style.fontStyle = flag ? 'italic' : 'normal';
+  }
+
+  function makeUnderline(flag) {
+    text.style.textDecoration = flag ? 'underline' : 'none';
+  }
+</script></body>
+</html>
